@@ -1,8 +1,9 @@
 # Install every skill in this repo (dirs containing SKILL.md).
-# Usage: ./install.ps1 [claude|codex|opencode|all|<dir>] ...   (default: all)
+# Usage: ./install.ps1 [claude|codex|opencode|antigravity|all|<dir>] ...   (default: all)
 #   claude   -> ~/.claude/skills
 #   codex    -> ~/.agents/skills
 #   opencode -> ~/.config/opencode/skills
+#   antigravity -> ~/.gemini/antigravity/skills
 param([Parameter(ValueFromRemainingArguments)][string[]]$Target = @('all'))
 $ErrorActionPreference = 'Stop'
 
@@ -16,12 +17,13 @@ function Install-To([string]$Dest) {
   }
 }
 
-if ($Target -contains 'all') { $Target = 'claude', 'codex', 'opencode' }
+if ($Target -contains 'all') { $Target = 'claude', 'codex', 'opencode', 'antigravity' }
 foreach ($t in $Target) {
   switch ($t) {
     'claude'   { Install-To (Join-Path $HOME '.claude/skills') }
     'codex'    { Install-To (Join-Path $HOME '.agents/skills') }
     'opencode' { Install-To (Join-Path $HOME '.config/opencode/skills') }
+    'antigravity' { Install-To (Join-Path $HOME '.gemini/antigravity/skills') }
     default    { Install-To $t }
   }
 }

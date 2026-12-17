@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Install every skill in this repo (dirs containing SKILL.md).
-# Usage: ./install.sh [claude|codex|opencode|all|<dir>]...   (default: all)
+# Usage: ./install.sh [claude|codex|opencode|antigravity|all|<dir>]...   (default: all)
 #   claude   -> ~/.claude/skills
 #   codex    -> ~/.agents/skills
 #   opencode -> ~/.config/opencode/skills
+#   antigravity -> ~/.gemini/antigravity/skills
 set -euo pipefail
 src="$(cd "$(dirname "$0")" && pwd)"
 
@@ -22,7 +23,7 @@ install_to() {
 [ $# -eq 0 ] && set -- all
 for t in "$@"; do
   case "$t" in
-    all)      set -- claude codex opencode; break ;;
+    all)      set -- claude codex opencode antigravity; break ;;
   esac
 done
 for t in "$@"; do
@@ -30,6 +31,7 @@ for t in "$@"; do
     claude)   install_to "$HOME/.claude/skills" ;;
     codex)    install_to "$HOME/.agents/skills" ;;
     opencode) install_to "$HOME/.config/opencode/skills" ;;
+    antigravity) install_to "$HOME/.gemini/antigravity/skills" ;;
     *)        install_to "$t" ;;
   esac
 done

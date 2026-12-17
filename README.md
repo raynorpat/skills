@@ -1,6 +1,6 @@
 # agent-skills
 
-A personal collection of agent skills for Claude Code, Codex, and OpenCode. Each top-level folder is one skill: a `SKILL.md` plus any reference files or scripts it needs.
+A personal collection of agent skills for Claude Code, Codex, OpenCode, and Antigravity. Each top-level folder is one skill: a `SKILL.md` plus any reference files or scripts it needs.
 
 ## Install
 
@@ -12,13 +12,14 @@ A personal collection of agent skills for Claude Code, Codex, and OpenCode. Each
 ./install.ps1
 ```
 
-Both copy every skill into all three agents' skill folders. Pass one or more targets to narrow it: `claude`, `codex`, `opencode`, `all`, or a folder path.
+Both copy every skill into all four agents' skill folders. Pass one or more targets to narrow it: `claude`, `codex`, `opencode`, `antigravity`, `all`, or a folder path.
 
 | Target | Folder |
 |---|---|
 | `claude` | `~/.claude/skills` |
 | `codex` | `~/.agents/skills` |
 | `opencode` | `~/.config/opencode/skills` |
+| `antigravity` | `~/.gemini/antigravity/skills` |
 
 The scripts overwrite existing files and never delete, so a file removed from this repo stays in an old install until you remove it by hand.
 
@@ -54,6 +55,12 @@ These six are linked. A driving skill decides what shapes the work and calls pla
 | Skill | What it does |
 |---|---|
 | [repo-git-cleanup](repo-git-cleanup/SKILL.md) | Sorts local branches and worktrees into merged, squash-merged, superseded, needs review, and keep, then deletes only what you confirm at two gates. Runs only when you invoke it. In Claude Code the analysis runs as a workflow of subagents; other agents use the inline fallback. |
+
+### Project tracking
+
+| Skill | What it does |
+|---|---|
+| [linear-ticket](linear-ticket/SKILL.md) | Turns rough thoughts, bug reports, or feature ideas into structured tickets with commit-pinned code permalinks, then creates them in Linear through the self-hosted `linear` MCP server (`https://api.plan.raynornet.xyz/mcp`). Needs that MCP server configured in your agent. |
 
 ### Writing and design
 
